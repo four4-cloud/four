@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FOUR — tecnologia, sites, sistemas e automação para fazer empresas evoluírem.">
+<title>FOUR — Four Steps For You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#050507;--white:#f7f7f8;--muted:#8d8d98;--line:#ffffff16;
+  --purple:#702cff;--violet:#a34dff;--card:#0c0c11;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--purple);color:white}
+.noise{position:fixed;inset:0;opacity:.035;pointer-events:none;z-index:50;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grid{position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(to bottom,#000,transparent 65%)}
+.orb{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#702cff22,transparent 68%);pointer-events:none;transform:translate(-50%,-50%);z-index:1}
+nav{position:fixed;z-index:40;top:0;left:0;right:0;padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;background:#050507b8;backdrop-filter:blur(18px);border-bottom:1px solid #fff0000b}
+.logo{font:800 25px "Space Grotesk";letter-spacing:-1px}.logo b{color:var(--purple)}
+.navlinks{display:flex;gap:30px;color:#aaa;font-size:12px}.navlinks a:hover{color:#fff}
+.navcta{border:1px solid #702cff88;padding:11px 16px;font-size:11px;font-weight:800;color:#cdb8ff;transition:.25s}.navcta:hover{background:var(--purple);color:#fff}
+
+section{position:relative;padding:130px 7vw;z-index:2}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:150px}
+.hero-inner{max-width:1250px;width:100%;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:5px;color:#9d78ff;font-weight:800;margin-bottom:25px}
+h1{font:700 clamp(70px,10vw,155px)/.8 "Space Grotesk";letter-spacing:-9px}
+h1 em{font-style:normal;color:var(--purple)}
+.hero-copy{font-size:17px;color:#a1a1aa;line-height:1.75;max-width:650px;margin:34px 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 21px;border:1px solid #fff2;border-radius:3px;font-size:12px;font-weight:800;transition:.3s}
+.btn.primary{background:var(--purple);border-color:var(--purple);box-shadow:0 0 35px #702cff25}
+.btn:hover{transform:translateY(-4px);box-shadow:0 15px 50px #702cff35}
+.hero-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.ring{position:absolute;width:82%;height:82%;border:1px solid #702cff55;border-radius:50%;box-shadow:0 0 100px #702cff12}
+.ring:before,.ring:after{content:"";position:absolute;border-radius:50%;border:1px solid #702cff22;inset:9%}
+.ring:after{inset:20%;border-color:#ffffff12}
+.official-mark{width:min(62%,420px);max-width:420px;height:auto;position:relative;z-index:2;filter:drop-shadow(0 0 30px #702cff30);transition:transform .45s ease,filter .45s ease}.hero-art:hover .official-mark{transform:scale(1.035) rotate(-1deg);filter:drop-shadow(0 0 45px #702cff55)}
+.fourmark span{color:var(--purple)}
+.fourmark:after{content:"";position:absolute;width:75px;height:75px;border:1px solid #a34dff88;right:-50px;bottom:-30px}
+.scroll{position:absolute;bottom:35px;left:7vw;font-size:9px;letter-spacing:4px;color:#666;writing-mode:vertical-rl}
+.section-title{max-width:850px;margin-bottom:60px}
+.section-title .eyebrow{margin-bottom:18px}
+h2{font:600 clamp(48px,7vw,92px)/.9 "Space Grotesk";letter-spacing:-5px}
+h2 span{color:var(--purple)}
+.lead{color:#92929b;line-height:1.7;margin-top:20px;max-width:650px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.step{min-height:320px;padding:32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden;transition:.4s}
+.step:hover{background:#0d0d13;transform:translateY(-8px)}
+.step:before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#702cff25;filter:blur(50px);right:-50px;bottom:-50px}
+.num{font:700 14px "Space Grotesk";color:#a678ff}
+.step h3{font:600 30px "Space Grotesk";margin-top:90px}
+.step p{color:#888;line-height:1.65;font-size:14px;margin-top:14px;max-width:260px}
+.servicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service{min-height:290px;padding:34px;border:1px solid var(--line);background:linear-gradient(145deg,#0c0c11,#08080b);position:relative;overflow:hidden;transition:.35s}
+.service:hover{border-color:#702cff66;transform:translateY(-7px)}
+.service .index{color:#a678ff;font-size:11px;letter-spacing:3px;font-weight:800}
+.service h3{font:600 30px "Space Grotesk";margin:80px 0 12px}
+.service p{color:#8d8d96;line-height:1.65;font-size:14px}
+.service .arrow{position:absolute;right:28px;bottom:25px;color:#702cff;font-size:22px}
+.about{display:grid;grid-template-columns:.82fr 1.18fr;gap:70px;align-items:center}
+.photo{border:1px solid var(--line);background:#0b0b0f;min-height:620px;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;min-height:620px;display:block;object-fit:cover;object-position:center top;filter:contrast(1.04) saturate(.85)}
+.photo:before{content:"FOUR / FOUNDER";position:absolute;z-index:2;top:20px;left:20px;font-size:9px;letter-spacing:3px;background:#050507cc;padding:9px 11px;color:#bbb}
+.photo:after{content:"04";position:absolute;z-index:2;right:15px;bottom:-35px;font:800 160px/.8 "Space Grotesk";color:#fff1}
+.abouttext h2{margin-bottom:20px}
+.abouttext p{color:#999;line-height:1.8;margin:18px 0}
+.highlight{color:white;font-weight:700}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;margin:30px 0}
+.track{display:inline-block;animation:marquee 18s linear infinite;font:700 42px "Space Grotesk";letter-spacing:-2px}.track span{color:var(--purple);margin:0 30px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.case{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:35px;border-top:1px solid var(--line);padding:45px 0}
+.case .big{font:800 80px "Space Grotesk";color:var(--purple)}
+.case h3{font:600 32px "Space Grotesk"}.case p{color:#888;line-height:1.6;margin-top:9px}
+.contact{min-height:90vh;display:grid;place-items:center;text-align:center}
+.contact h2{font-size:clamp(58px,10vw,145px)}
+.contact .lead{margin:25px auto 32px}
+.whatsapp{background:#702cff;border-color:#702cff;padding:18px 28px;font-size:13px;box-shadow:0 0 60px #702cff30}
+footer{padding:25px 7vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#666;font-size:10px;letter-spacing:2px}
+.reveal{opacity:0;transform:translateY(30px);transition:.9s ease}.reveal.show{opacity:1;transform:none}
+
+@media(max-width:850px){
+ .navlinks{display:none}.hero-inner,.about{grid-template-columns:1fr}.hero-art{max-width:470px;margin:auto}.official-mark{width:70%;}.steps,.servicegrid{grid-template-columns:1fr 1fr}
+ .case{grid-template-columns:80px 1fr}.case .btn{display:none}.photo,.photo img{min-height:520px}
+}
+@media(max-width:520px){
+ section{padding:95px 6vw}h1{font-size:76px;letter-spacing:-5px}.fourmark{font-size:135px}
+ .steps,.servicegrid{grid-template-columns:1fr}.official-mark{width:72%;}.step{min-height:240px}.step h3{margin-top:55px}
+ h2{letter-spacing:-3px}.case{grid-template-columns:1fr}.case .big{font-size:58px}
+ footer{flex-direction:column;gap:12px}.scroll{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.reveal{transition:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="noise"></div><div class="orb" id="orb"></div>
+
+<nav>
+  <a href="#inicio" class="logo">FOU<b>R</b></a>
+  <div class="navlinks"><a href="#metodo">Método</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div>
+  <a class="navcta" href="https://wa.me/5516982054943?text=Tudo%20bem%20Gui%20%3F%20Quero%20decolar%20minha%20empresa%20%21%20%F0%9F%9F%A3%F0%9F%9A%80" target="_blank" rel="noopener">WHATSAPP ↗</a>
+</nav>
+
+<section class="hero" id="inicio">
+ <div class="hero-inner reveal">
+  <div>
+   <div class="eyebrow">FOUR STEPS FOR YOU</div>
+   <h1>SUA IDEIA.<br>NOSSA <em>FOUR.</em></h1>
+   <p class="hero-copy">Tecnologia para transformar processos complicados em soluções simples. Sites, sistemas e automações construídos para fazer seu negócio avançar.</p>
+   <div class="actions">
+    <a class="btn primary" href="https://wa.me/5516982054943?text=Tudo%20bem%20Gui%20%3F%20Quero%20decolar%20minha%20empresa%20%21%20%F0%9F%9F%A3%F0%9F%9A%80" target="_blank" rel="noopener">QUERO DECOLAR MINHA EMPRESA →</a>
+    <a class="btn" href="#metodo">CONHECER A FOUR</a>
+   </div>
+  </div>
+  <div class="hero-art">
+   <div class="ring"></div><img class="official-mark" src="four-logo.png" alt="Símbolo FOUR">
+  </div>
+ </div>
+ <div class="scroll">SCROLL TO EVOLVE ↓</div>
+</section>
+
+<section id="metodo">
+ <div class="section-title reveal"><div class="eyebrow">THE FOUR METHOD</div><h2>QUATRO PASSOS.<br>UMA <span>EVOLUÇÃO.</span></h2><p class="lead">Da primeira ideia até a solução funcionando. Sem complicar o que pode ser simples.</p></div>
+ <div class="steps reveal">
+  <article class="step"><div class="num">01</div><h3>IDEIA</h3><p>Entendemos o problema, o objetivo e onde existe uma oportunidade de melhorar.</p></article>
+  <article class="step"><div class="num">02</div><h3>CRIAÇÃO</h3><p>Transformamos a necessidade em uma solução clara, inteligente e possível.</p></article>
+  <article class="step"><div class="num">03</div><h3>SOLUÇÃO</h3><p>Construímos o site, sistema, automação ou ferramenta que coloca a ideia em prática.</p></article>
+  <article class="step"><div class="num">04</div><h3>EVOLUÇÃO</h3><p>A solução melhora junto com o negócio. Ajustamos, aprendemos e avançamos.</p></article>
+ </div>
+</section>
+
+<div class="marquee"><div class="track">IDEIA <span>×</span> CRIAÇÃO <span>×</span> SOLUÇÃO <span>×</span> EVOLUÇÃO <span>×</span> IDEIA <span>×</span> CRIAÇÃO <span>×</span> SOLUÇÃO <span>×</span> EVOLUÇÃO <span>×</span></div></div>
+
+<section id="servicos">
+ <div class="section-title reveal"><div class="eyebrow">WHAT WE BUILD</div><h2>TECNOLOGIA QUE<br><span>FAZ SENTIDO.</span></h2></div>
+ <div class="servicegrid reveal">
+  <article class="service"><div class="index">01 / WEB</div><h3>Sites & Landing Pages</h3><p>Experiências digitais rápidas, modernas e pensadas para apresentar sua marca e gerar oportunidades.</p><div class="arrow">↗</div></article>
+  <article class="service"><div class="index">02 / SYSTEMS</div><h3>Sistemas Internos</h3><p>Ferramentas sob medida para organizar informações, estoque, processos e rotinas.</p><div class="arrow">↗</div></article>
+  <article class="service"><div class="index">03 / AUTOMATION</div><h3>Automação</h3><p>Menos trabalho repetitivo. Mais tempo, controle e produtividade para sua equipe.</p><div class="arrow">↗</div></article>
+ </div>
+</section>
+
+<section id="sobre">
+ <div class="about reveal">
+  <div class="photo"><img src="guilherme-four.jpeg" alt="Guilherme Santos, fundador da FOUR"></div>
+  <div class="abouttext">
+   <div class="eyebrow">FOUR / ABOUT</div>
+   <h2>EU GOSTO DE<br><span>FAZER FUNCIONAR.</span></h2>
+   <p>Eu sou <span class="highlight">Guilherme Santos</span>, fundador da FOUR. Minha trajetória mistura criatividade, tecnologia, negócios e, principalmente, curiosidade por entender como as coisas podem funcionar melhor.</p>
+   <p>Comecei criando projetos, explorando ideias e resolvendo problemas na prática. Aos poucos, fui me aprofundando em <span class="highlight">landing pages, sistemas internos, automações e ferramentas digitais</span>.</p>
+   <p>Quando olho para um processo complicado, a pergunta quase sempre é a mesma: <span class="highlight">“por que a gente precisa fazer isso desse jeito?”</span></p>
+   <p>A FOUR nasceu para responder essa pergunta construindo soluções reais — simples de usar, bonitas de ver e úteis no dia a dia.</p>
+   <a class="btn primary" href="https://wa.me/5516982054943?text=Tudo%20bem%20Gui%20%3F%20Quero%20decolar%20minha%20empresa%20%21%20%F0%9F%9F%A3%F0%9F%9A%80" target="_blank" rel="noopener">FALAR COM O GUILHERME →</a>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="section-title reveal"><div class="eyebrow">FROM PROBLEM TO SOLUTION</div><h2>SE É COMPLICADO,<br><span>A GENTE REPENSA.</span></h2></div>
+ <div class="case reveal">
+  <div class="big">04</div>
+  <div><h3>O processo manual não precisa ser permanente.</h3><p>Planilhas, papel, retrabalho e informação espalhada podem virar uma experiência digital organizada.</p></div>
+  <a class="btn" href="https://wa.me/5516982054943?text=Tudo%20bem%20Gui%20%3F%20Quero%20decolar%20minha%20empresa%20%21%20%F0%9F%9F%A3%F0%9F%9A%80" target="_blank" rel="noopener">RESOLVER ISSO →</a>
+ </div>
+</section>
+
+<section class="contact" id="contato">
+ <div class="reveal">
+  <div class="eyebrow">FOUR / 04 — EVOLUÇÃO</div>
+  <h2>VAMOS TIRAR<br>ISSO DO <span>PAPEL.</span></h2>
+  <p class="lead">Tem uma ideia, um processo complicado ou simplesmente acha que sua empresa poderia funcionar melhor? Manda uma mensagem.</p>
+  <a class="btn whatsapp" href="https://wa.me/5516982054943?text=Tudo%20bem%20Gui%20%3F%20Quero%20decolar%20minha%20empresa%20%21%20%F0%9F%9F%A3%F0%9F%9A%80" target="_blank" rel="noopener">ABRIR MEU WHATSAPP ↗</a>
+ </div>
+</section>
+
+<footer><span>FOUR © 2026</span><span>FOUR STEPS FOR YOU</span><span>SITES • SISTEMAS • AUTOMAÇÃO</span><span>VERSION 2.0</span></footer>
+
+<script>
+const orb=document.getElementById('orb');
+window.addEventListener('pointermove',e=>{
+  orb.style.left=e.clientX+'px'; orb.style.top=e.clientY+'px';
+},{passive:true});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add('show')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
